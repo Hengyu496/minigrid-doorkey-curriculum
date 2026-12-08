@@ -1,0 +1,23 @@
+curriculum seed=1 step=0 dev6=0.000 train_s=0.0 elapsed_s=8.9
+curriculum seed=1 step=50000 dev6=0.200 train_s=275.4 elapsed_s=291.8
+curriculum seed=1 step=100000 dev6=0.233 train_s=750.2 elapsed_s=775.5
+curriculum seed=1 step=150000 dev6=0.400 train_s=1275.8 elapsed_s=1308.9
+curriculum seed=1 step=200000 dev6=0.467 train_s=1732.4 elapsed_s=1773.5
+curriculum seed=1 step=250000 dev6=0.900 train_s=2132.8 elapsed_s=2177.3
+curriculum seed=1 step=300000 dev6=0.967 train_s=2520.3 elapsed_s=2566.9
+curriculum seed=1 step=350000 dev6=0.933 train_s=2952.6 elapsed_s=3002.1
+curriculum seed=1 step=400000 dev6=0.933 train_s=3383.8 elapsed_s=3435.9
+curriculum seed=1 step=450000 dev6=0.967 train_s=3815.5 elapsed_s=3869.5
+curriculum seed=1 step=500000 dev6=0.967 train_s=4247.1 elapsed_s=4303.2
+curriculum seed=1 step=550000 dev6=1.000 train_s=4682.3 elapsed_s=4739.0
+curriculum seed=1 step=600000 dev6=0.867 train_s=5107.6 elapsed_s=5166.8
+curriculum seed=1 step=650000 dev6=0.967 train_s=5362.1 elapsed_s=5422.2
+curriculum seed=1 step=700000 dev6=0.900 train_s=5653.2 elapsed_s=5715.6
+curriculum seed=1 step=750000 dev6=1.000 train_s=5971.1 elapsed_s=6034.1
+curriculum seed=1 step=800000 dev6=0.933 train_s=6371.0 elapsed_s=6437.0
+curriculum seed=1 step=850000 dev6=0.900 train_s=6789.3 elapsed_s=6858.5
+curriculum seed=1 step=900000 dev6=0.933 train_s=7198.6 elapsed_s=7270.5
+curriculum seed=1 step=950000 dev6=0.967 train_s=7617.4 elapsed_s=7691.1
+curriculum seed=1 step=1000000 dev6=1.000 train_s=7953.4 elapsed_s=8027.4
+curriculum seed=1 final 6x6: 98/100
+curriculum seed=1 final 8x8: 52/100

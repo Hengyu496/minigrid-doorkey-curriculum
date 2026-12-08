@@ -1,0 +1,9 @@
+size,train_seed,pairs,both_succeeded,baseline_only,curriculum_only,neither_succeeded
+6,0,100,92,1,7,0
+6,1,100,91,1,7,1
+6,2,100,84,8,8,0
+6,all,300,267,10,22,1
+8,0,100,35,21,20,24
+8,1,100,35,10,17,38
+8,2,100,9,1,29,61
+8,all,300,79,32,66,123

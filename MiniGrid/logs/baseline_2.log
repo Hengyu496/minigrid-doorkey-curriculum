@@ -1,0 +1,23 @@
+baseline seed=2 step=0 dev6=0.000 train_s=0.0 elapsed_s=8.7
+baseline seed=2 step=50000 dev6=0.000 train_s=257.2 elapsed_s=273.9
+baseline seed=2 step=100000 dev6=0.000 train_s=701.8 elapsed_s=728.5
+baseline seed=2 step=150000 dev6=0.000 train_s=1101.1 elapsed_s=1146.9
+baseline seed=2 step=200000 dev6=0.600 train_s=1616.3 elapsed_s=1667.6
+baseline seed=2 step=250000 dev6=0.800 train_s=2016.0 elapsed_s=2071.5
+baseline seed=2 step=300000 dev6=0.967 train_s=2402.3 elapsed_s=2459.8
+baseline seed=2 step=350000 dev6=0.767 train_s=2833.8 elapsed_s=2895.6
+baseline seed=2 step=400000 dev6=0.867 train_s=3279.9 elapsed_s=3345.6
+baseline seed=2 step=450000 dev6=0.900 train_s=3710.1 elapsed_s=3778.9
+baseline seed=2 step=500000 dev6=0.967 train_s=4152.8 elapsed_s=4223.8
+baseline seed=2 step=550000 dev6=1.000 train_s=4590.1 elapsed_s=4661.9
+baseline seed=2 step=600000 dev6=0.900 train_s=5028.4 elapsed_s=5103.6
+baseline seed=2 step=650000 dev6=0.967 train_s=5300.9 elapsed_s=5378.0
+baseline seed=2 step=700000 dev6=0.933 train_s=5589.0 elapsed_s=5668.7
+baseline seed=2 step=750000 dev6=0.933 train_s=5902.9 elapsed_s=5984.7
+baseline seed=2 step=800000 dev6=1.000 train_s=6293.8 elapsed_s=6376.3
+baseline seed=2 step=850000 dev6=0.867 train_s=6725.0 elapsed_s=6810.6
+baseline seed=2 step=900000 dev6=0.867 train_s=7153.6 elapsed_s=7242.7
+baseline seed=2 step=950000 dev6=0.900 train_s=7591.0 elapsed_s=7683.9
+baseline seed=2 step=1000000 dev6=0.833 train_s=7935.8 elapsed_s=8030.3
+baseline seed=2 final 6x6: 92/100
+baseline seed=2 final 8x8: 10/100

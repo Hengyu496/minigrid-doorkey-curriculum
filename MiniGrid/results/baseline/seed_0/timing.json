@@ -1,0 +1,6 @@
+{
+  "latest_step": 1000000,
+  "success_dev6": 0.9333333333333333,
+  "training_seconds": 7801.605926700038,
+  "wall_seconds_with_checkpoint_eval": 7868.963721099994
+}

@@ -1,0 +1,10 @@
+# Reproduce the archived policies on Windows x64.
+name: minigrid-doorkey
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10.10
+  - pip
+  - pip:
+      - -r requirements.txt

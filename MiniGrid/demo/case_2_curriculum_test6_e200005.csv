@@ -1,0 +1,14 @@
+step,action,x,y,direction,carrying_key,door_is_open,stage,reward,terminated,truncated
+0,reset,2,4,1,0,0,0,0.0,0,0
+1,right,2,4,2,0,0,0,0,0,0
+2,pickup,2,4,2,1,0,1,0,0,0
+3,right,2,4,3,1,0,1,0,0,0
+4,forward,2,3,3,1,0,1,0,0,0
+5,forward,2,2,3,1,0,1,0,0,0
+6,right,2,2,0,1,0,1,0,0,0
+7,toggle,2,2,0,1,1,2,0,0,0
+8,forward,3,2,0,1,1,2,0,0,0
+9,forward,4,2,0,1,1,3,0,0,0
+10,right,4,2,1,1,1,3,0,0,0
+11,forward,4,3,1,1,1,3,0,0,0
+12,forward,4,4,1,1,1,3,0.97,1,0

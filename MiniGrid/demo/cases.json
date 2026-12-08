@@ -1,0 +1,134 @@
+[
+  {
+    "steps": 12,
+    "stage": 3,
+    "case": "case_1_baseline_test6_e200002",
+    "method": "baseline",
+    "train_seed": 0,
+    "split": "test6",
+    "size": 6,
+    "checkpoint": 1000000,
+    "episode_seed": 200002,
+    "success": 1,
+    "return": 0.97,
+    "last_actions": [
+      "right",
+      "forward",
+      "right",
+      "pickup",
+      "forward",
+      "right",
+      "forward",
+      "toggle",
+      "forward",
+      "forward",
+      "right",
+      "forward"
+    ],
+    "last_unique_positions": 7,
+    "first_stage_steps": [
+      4,
+      8,
+      10
+    ]
+  },
+  {
+    "steps": 12,
+    "stage": 3,
+    "case": "case_2_curriculum_test6_e200005",
+    "method": "curriculum",
+    "train_seed": 0,
+    "split": "test6",
+    "size": 6,
+    "checkpoint": 1000000,
+    "episode_seed": 200005,
+    "success": 1,
+    "return": 0.97,
+    "last_actions": [
+      "right",
+      "pickup",
+      "right",
+      "forward",
+      "forward",
+      "right",
+      "toggle",
+      "forward",
+      "forward",
+      "right",
+      "forward",
+      "forward"
+    ],
+    "last_unique_positions": 7,
+    "first_stage_steps": [
+      2,
+      7,
+      9
+    ]
+  },
+  {
+    "steps": 640,
+    "stage": 2,
+    "case": "case_3_baseline_test8_e300004",
+    "method": "baseline",
+    "train_seed": 0,
+    "split": "test8",
+    "size": 8,
+    "checkpoint": 1000000,
+    "episode_seed": 300004,
+    "success": 0,
+    "return": 0.0,
+    "last_actions": [
+      "forward",
+      "left",
+      "left",
+      "forward",
+      "left",
+      "forward",
+      "forward",
+      "forward",
+      "right",
+      "forward",
+      "right",
+      "forward"
+    ],
+    "last_unique_positions": 9,
+    "first_stage_steps": [
+      2,
+      5,
+      null
+    ]
+  },
+  {
+    "steps": 640,
+    "stage": 1,
+    "case": "case_4_curriculum_test8_e300000",
+    "method": "curriculum",
+    "train_seed": 0,
+    "split": "test8",
+    "size": 8,
+    "checkpoint": 1000000,
+    "episode_seed": 300000,
+    "success": 0,
+    "return": 0.0,
+    "last_actions": [
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left",
+      "right",
+      "left"
+    ],
+    "last_unique_positions": 1,
+    "first_stage_steps": [
+      5,
+      null,
+      null
+    ]
+  }
+]

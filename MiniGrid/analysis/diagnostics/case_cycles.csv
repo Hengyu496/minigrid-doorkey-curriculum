@@ -1,0 +1,5 @@
+method,train_seed,size,episode_seed,end_reason,steps,first_cycle_state_step,first_repeat_state_step,period_actions,distinct_positions_in_period,full_cycles_observed,trailing_actions,phase0_direction,phase0_action,phase0_argmax_probability,phase1_direction,phase1_action,phase1_argmax_probability
+baseline,0,6,200002,goal,12,,,,,,,,,,,,
+curriculum,0,6,200005,goal,12,,,,,,,,,,,,
+baseline,0,8,300004,timeout,640,5,21,16,9,39,11,0,left,0.9012593030929565,3,left,0.9168389439582825
+curriculum,0,8,300000,timeout,640,5,7,2,1,317,1,3,left,0.8211694359779358,2,right,0.5068709850311279

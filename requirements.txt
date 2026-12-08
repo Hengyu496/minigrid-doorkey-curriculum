@@ -1,0 +1,4 @@
+# Windows x64, CPython 3.10.10. Use the official CPU wheel for the recorded runtime.
+--index-url https://pypi.org/simple
+torch @ https://download.pytorch.org/whl/cpu/torch-2.4.1%2Bcpu-cp310-cp310-win_amd64.whl#sha256=1dd062d296fb78aa7cfab8690bf03704995a821b5ef69cfc807af5c0831b4202
+-r MiniGrid/requirements-lock-win.txt

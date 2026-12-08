@@ -1,0 +1,69 @@
+{
+  "method": "baseline",
+  "seed": 2,
+  "smoke": false,
+  "python": "3.10.10",
+  "os": "Windows-10-10.0.26300-SP0",
+  "processor": "12th Gen Intel(R) Core(TM) i7-12700H",
+  "logical_cpus": 20,
+  "torch_build": "2.4.1+cpu",
+  "device": "cpu",
+  "packages": {
+    "minigrid": "3.1.0",
+    "gymnasium": "1.1.1",
+    "stable-baselines3": "2.6.0",
+    "numpy": "2.1.1",
+    "pygame-ce": "2.5.5",
+    "cloudpickle": "3.1.1",
+    "Farama-Notifications": "0.0.4",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.7",
+    "Pillow": "11.0.0",
+    "imageio": "2.37.0",
+    "imageio-ffmpeg": "0.6.0"
+  },
+  "code_commit": "0d76b3f7915b15199e4f613737f909bc688e197c",
+  "train_script_sha256": "0d5f444aac6c764ea5a4d30401fc8aeb688f00be9f573fa740e2a20295dd8d6d",
+  "config_sha256": "273d385e90b3fd4804a97c6510e71c8d2b0f283c4965e46b14de2028306a8231",
+  "effective_config": {
+    "env_5": "MiniGrid-DoorKey-5x5-v0",
+    "env_6": "MiniGrid-DoorKey-6x6-v0",
+    "env_8": "MiniGrid-DoorKey-8x8-v0",
+    "train_seeds": [
+      0,
+      1,
+      2
+    ],
+    "total_steps": 1000000,
+    "curriculum_switch": 200000,
+    "checkpoint_every": 50000,
+    "phase_two_seed_offset": 1000,
+    "dev_seed_start": 100000,
+    "dev_episodes": 30,
+    "test_6_seed_start": 200000,
+    "test_8_seed_start": 300000,
+    "test_episodes": 100,
+    "n_envs": 8,
+    "torch_threads": 1,
+    "policy_kwargs": {
+      "features_dim": 128,
+      "normalize_images": false
+    },
+    "ppo": {
+      "n_steps": 250,
+      "batch_size": 80,
+      "n_epochs": 10,
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "gae_lambda": 0.95,
+      "clip_range": 0.2,
+      "ent_coef": 0.0,
+      "vf_coef": 0.5,
+      "max_grad_norm": 0.5,
+      "normalize_advantage": true
+    }
+  },
+  "actual_budget": 1000000,
+  "actual_checkpoint_every": 50000,
+  "actual_switch": 200000
+}
