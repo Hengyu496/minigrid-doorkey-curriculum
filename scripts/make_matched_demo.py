@@ -8,6 +8,7 @@ import numpy as np
 import pandas as pd
 from PIL import Image, ImageDraw
 
+from project_paths import ARTIFACTS, REPRODUCED
 from make_demo import font, replay
 from train_minigrid import configure_torch
 
@@ -96,7 +97,7 @@ def make(config_path, results, out):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
-    parser.add_argument("--results", type=Path, default=Path("results"))
-    parser.add_argument("--output", type=Path, default=Path("demo"))
+    parser.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "demo")
     args = parser.parse_args()
     make(args.config, args.results, args.output)

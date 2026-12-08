@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify the experiment manifest
-        run: python3 MiniGrid/verify_package.py
+      - name: Verify the project manifest
+        run: python3 scripts/verify_package.py
       - name: Recompute paired success from the original episodes
         run: python3 scripts/verify_results.py

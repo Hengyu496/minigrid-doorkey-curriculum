@@ -1,6 +1,6 @@
 # Final episode pairs and early training rewards
 
-Run `python diagnose.py` from the project folder after installing its requirements. The script reads the original, one-million-step test CSVs and the eight first-phase Monitor files per run. These descriptive checks were added after training and do not select models or change the primary test.
+Run `python scripts/diagnose.py` from the project folder after installing its requirements. The script reads the original, one-million-step test CSVs and the eight first-phase Monitor files per run. These descriptive checks were added after training and do not select models or change the primary test.
 
 ## Episode matching
 
@@ -16,7 +16,7 @@ Run `python diagnose.py` from the project folder after installing its requiremen
 
 ## Repeated states in the recorded trajectories
 
-`case_cycles.csv` describes the four episodes in `demo/cases.json`. Run `python check_case_cycles.py` from the project directory to regenerate it. The script replays the archived policy and checks its actions against the step trace. Two physical states match when the encoded grid, agent position, heading and carried object match. Elapsed time is tracked separately because it determines truncation. After a repeat, the script checks whether the same states, local observations, actions and chosen-action probabilities recur for the rest of that episode. A blank cycle field means the episode ended before any physical state repeated.
+`case_cycles.csv` describes the four episodes in `artifacts/demo/cases.json`. Run `python scripts/check_case_cycles.py` from the project directory to regenerate it. The script replays the archived policy and checks its actions against the step trace. Two physical states match when the encoded grid, agent position, heading and carried object match. Elapsed time is tracked separately because it determines truncation. After a repeat, the script checks whether the same states, local observations, actions and chosen-action probabilities recur for the rest of that episode. A blank cycle field means the episode ended before any physical state repeated.
 
 ## Reward exposure in the first training phase
 

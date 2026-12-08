@@ -10,13 +10,14 @@ from pathlib import Path
 import gymnasium as gym
 import minigrid  # Registers DoorKey environments.
 
+from project_paths import ARTIFACTS, CONFIG, REPRODUCED
+
 
 METHODS = ("baseline", "curriculum")
 PAIRED_OUTCOMES = {(True, True): "both_succeeded", (True, False): "baseline_only",
                    (False, True): "curriculum_only", (False, False): "neither_succeeded"}
 STAGES = ("no_key", "key_without_open", "open_without_cross", "cross_without_goal", "goal")
 EVENTS = ("picked_key", "opened_door", "crossed_door", "success")
-ROOT = Path(__file__).resolve().parent
 
 
 def require(condition, message):
@@ -269,16 +270,16 @@ def audit_training(config, results, output):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "config.json")
-    parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--output", type=Path, default=ROOT / "analysis" / "diagnostics")
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "analysis" / "diagnostics")
     parser.add_argument("--supplemental-episodes", type=Path,
                         help="Supplemental episode CSV next to its frozen_policy_replay.csv")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     supplemental = args.supplemental_episodes
-    archived = ROOT / "analysis" / "sensitivity_episodes.csv"
-    if supplemental is None and args.results.resolve() == (ROOT / "results").resolve() and archived.is_file():
+    archived = ARTIFACTS / "analysis" / "sensitivity_episodes.csv"
+    if supplemental is None and args.results.resolve() == (ARTIFACTS / "results").resolve() and archived.is_file():
         supplemental = archived
     audit_tests(config, args.results, args.output, supplemental)
     audit_training(config, args.results, args.output)

@@ -5,8 +5,5 @@ __pycache__/
 Thumbs.db
 .DS_Store
 /reproduced/
-/MiniGrid/reproduced/
-/MiniGrid/smoke_check/
-/MiniGrid/retrained/
-/MiniGrid/retrained_analysis/
-/MiniGrid/minigrid-training-source/
+/condaenv.*.requirements.txt
+/results/

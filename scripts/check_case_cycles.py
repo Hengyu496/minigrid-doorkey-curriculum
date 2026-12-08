@@ -14,10 +14,8 @@ import numpy as np
 import torch
 from stable_baselines3 import PPO
 
+from project_paths import ARTIFACTS, CONFIG, REPRODUCED
 from train_minigrid import configure_torch, find_door, make_env, write_rows
-
-
-ROOT = Path(__file__).resolve().parent
 
 
 def require(condition, message):
@@ -107,10 +105,10 @@ def inspect(case, model, env, traces):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "config.json")
-    parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--traces", type=Path, default=ROOT / "demo")
-    parser.add_argument("--output", type=Path, default=ROOT / "analysis/diagnostics/case_cycles.csv")
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    parser.add_argument("--traces", type=Path, default=ARTIFACTS / "demo")
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "analysis/diagnostics/case_cycles.csv")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     configure_torch(config)

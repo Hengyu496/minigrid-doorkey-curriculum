@@ -9,8 +9,9 @@ from pathlib import Path
 
 import torch
 
+from project_paths import ARTIFACTS, CONFIG, REPRODUCED
 
-ROOT = Path(__file__).resolve().parent
+
 METHODS = ("baseline", "curriculum")
 
 
@@ -69,9 +70,9 @@ def audit(results, config):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--config", type=Path, default=ROOT / "config.json")
-    parser.add_argument("--results", type=Path, default=ROOT / "results")
-    parser.add_argument("--output", type=Path, default=ROOT / "analysis" / "training_controls.csv")
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "analysis" / "training_controls.csv")
     args = parser.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     rows = audit(args.results, config)

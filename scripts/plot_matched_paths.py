@@ -12,8 +12,9 @@ from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 import minigrid  # Registers the environment.
 
+from project_paths import ARTIFACTS, REPRODUCED
 
-ROOT = Path(__file__).resolve().parent
+
 COLORS = {"baseline": "#245889", "curriculum": "#9f4b18"}
 
 
@@ -77,7 +78,7 @@ def plot(traces_dir, output):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--traces", type=Path, default=ROOT / "demo/matched")
-    p.add_argument("--output", type=Path, default=ROOT / "analysis/matched_paths.png")
+    p.add_argument("--traces", type=Path, default=ARTIFACTS / "demo/matched")
+    p.add_argument("--output", type=Path, default=REPRODUCED / "analysis/matched_paths.png")
     args = p.parse_args()
     plot(args.traces, args.output)

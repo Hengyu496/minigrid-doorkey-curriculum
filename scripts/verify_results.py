@@ -2,11 +2,11 @@
 
 import csv
 import json
-from pathlib import Path
 from statistics import mean, stdev
 
+from project_paths import ARTIFACTS, CONFIG
 
-EXPERIMENT = Path(__file__).resolve().parents[1] / "MiniGrid"
+
 METHODS = ("baseline", "curriculum")
 
 
@@ -17,7 +17,7 @@ def read_csv(path):
 
 def reported_values(filename, keys):
     values = {}
-    for row in read_csv(EXPERIMENT / "analysis" / filename):
+    for row in read_csv(ARTIFACTS / "analysis" / filename):
         key = tuple(row[field] for field in keys)
         if key in values:
             raise ValueError(f"{filename}: duplicate group {key}")
@@ -26,7 +26,7 @@ def reported_values(filename, keys):
 
 
 def test_success(config, method, seed, size):
-    path = EXPERIMENT / "results" / method / f"seed_{seed}" / f"test_{size}.csv"
+    path = ARTIFACTS / "results" / method / f"seed_{seed}" / f"test_{size}.csv"
     start = config[f"test_{size}_seed_start"]
     count = config["test_episodes"]
     rows = read_csv(path)
@@ -42,7 +42,7 @@ def test_success(config, method, seed, size):
 
 
 def main():
-    config = json.loads((EXPERIMENT / "config.json").read_text(encoding="utf-8-sig"))
+    config = json.loads(CONFIG.read_text(encoding="utf-8-sig"))
     per_seed = reported_values("per_seed.csv", ("method", "seed", "size"))
     deltas = reported_values("paired_deltas.csv", ("seed", "size"))
     for size in (6, 8):

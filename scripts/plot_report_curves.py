@@ -11,6 +11,8 @@ from matplotlib.patches import Patch
 import numpy as np
 import pandas as pd
 
+from project_paths import ARTIFACTS, CONFIG, REPRODUCED
+
 
 METHODS = {"baseline": ("Direct 6×6", "#18579B"), "curriculum": ("Curriculum", "#B8530D")}
 SEEDS = {0: ("#586676", "--", "o"), 1: ("#737E89", ":", "s"), 2: ("#3D4854", "-.", "^")}
@@ -87,9 +89,9 @@ def draw_curves(curves, config, output, baseline_only=False):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--curves", type=Path, default=Path("analysis/learning_curves.csv"))
-    parser.add_argument("--config", type=Path, default=Path("config.json"))
-    parser.add_argument("--output", type=Path, default=Path("analysis"))
+    parser.add_argument("--curves", type=Path, default=ARTIFACTS / "analysis/learning_curves.csv")
+    parser.add_argument("--config", type=Path, default=CONFIG)
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "analysis")
     args = parser.parse_args()
     curves = pd.read_csv(args.curves)
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))

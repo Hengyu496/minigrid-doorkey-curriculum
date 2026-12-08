@@ -1,9 +1,2 @@
-# Keep the files from the submission archive byte-for-byte on every platform.
+# Preserve training inputs and checksummed artifacts on every platform.
 * -text
-/.gitattributes text eol=lf
-/README.md text eol=lf
-/.gitignore text eol=lf
-/environment.yml text eol=lf
-/requirements.txt text eol=lf
-/scripts/*.py text eol=lf
-/.github/workflows/*.yml text eol=lf

@@ -1,4 +1,33 @@
 # Windows x64, CPython 3.10.10. Use the official CPU wheel for the recorded runtime.
 --index-url https://pypi.org/simple
 torch @ https://download.pytorch.org/whl/cpu/torch-2.4.1%2Bcpu-cp310-cp310-win_amd64.whl#sha256=1dd062d296fb78aa7cfab8690bf03704995a821b5ef69cfc807af5c0831b4202
--r MiniGrid/requirements-lock-win.txt
+cloudpickle==3.1.1
+contourpy==1.3.2
+cycler==0.12.1
+farama-notifications==0.0.4
+filelock==3.20.0
+fonttools==4.60.1
+fsspec==2025.10.0
+gymnasium==1.1.1
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+jinja2==3.1.6
+kiwisolver==1.4.9
+markupsafe==3.0.3
+matplotlib==3.10.7
+minigrid==3.1.0
+mpmath==1.3.0
+networkx==3.4.2
+numpy==2.1.1
+packaging==25.0
+pandas==2.2.3
+pillow==11.0.0
+pygame-ce==2.5.5
+pyparsing==3.2.5
+python-dateutil==2.8.2
+pytz==2024.2
+six==1.16.0
+stable-baselines3==2.6.0
+sympy==1.14.0
+typing-extensions==4.15.0
+tzdata==2024.2

@@ -8,6 +8,7 @@ from pathlib import Path
 import numpy as np
 from stable_baselines3 import PPO
 
+from project_paths import ARTIFACTS, REPRODUCED
 from train_minigrid import configure_torch, evaluate, make_env, write_rows
 
 
@@ -81,8 +82,8 @@ def audit(results, config_path, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--results", type=Path, default=Path("results"))
-    parser.add_argument("--output", type=Path, default=Path("analysis"))
+    parser.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    parser.add_argument("--output", type=Path, default=REPRODUCED / "analysis")
     parser.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
     args = parser.parse_args()
     audit(args.results, args.config, args.output)

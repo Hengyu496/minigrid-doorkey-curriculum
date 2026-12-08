@@ -9,6 +9,7 @@ import pandas as pd
 from PIL import Image, ImageDraw, ImageFont
 from stable_baselines3 import PPO
 
+from project_paths import ARTIFACTS, REPRODUCED
 from train_minigrid import configure_torch, find_door, make_env, write_rows
 
 METHODS = ("baseline", "curriculum")
@@ -155,9 +156,9 @@ def video_frame(image, case, state, number):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--config", type=Path, default=Path(__file__).with_name("config.json"))
-    p.add_argument("--results", type=Path, default=Path("results"))
-    p.add_argument("--analysis", type=Path, default=Path("analysis"))
-    p.add_argument("--output", type=Path, default=Path("demo"))
+    p.add_argument("--results", type=Path, default=ARTIFACTS / "results")
+    p.add_argument("--analysis", type=Path, default=ARTIFACTS / "analysis")
+    p.add_argument("--output", type=Path, default=REPRODUCED / "demo")
     args = p.parse_args()
     config = json.loads(args.config.read_text(encoding="utf-8-sig"))
     configure_torch(config)
