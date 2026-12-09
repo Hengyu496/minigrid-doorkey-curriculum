@@ -21,7 +21,7 @@ Each checkpoint uses 30 fixed 6×6 development episodes. Gray lines trace the th
 
 ## Quick verification
 
-From the repository root, Python 3.10 can recompute the paired gains from all 12 final-test CSVs and check the archived files using only the standard library. GitHub Actions runs both checks on pushes and pull requests. [Verification workflow](.github/workflows/verify.yml)
+From the repository root, Python 3.10 can recompute the paired gains from all 12 final-test CSVs and check the archived files using only the standard library. GitHub Actions also checks that the manifest covers every tracked project file. All three checks run on pushes and pull requests. [Verification workflow](.github/workflows/verify.yml)
 
 ```powershell
 python scripts/verify_results.py
@@ -31,3 +31,19 @@ python scripts/verify_package.py
 The recorded environment used Windows x64, Python 3.10.10 and CPU PyTorch 2.4.1. The reproduction guide covers installation, frozen-policy evaluation, figure and video generation, a 4,000-step smoke test, and training all six policies. [Environment setup](docs/reproduction.md#environment) · [Reproduction guide](docs/reproduction.md) · [Training and test records](artifacts/results/) · [Experiment configuration](scripts/config.json)
 
 [Public checkpoint provenance](docs/reproduction.md#public-checkpoint-provenance)
+
+## Repository contents
+
+| Location | Contents |
+| --- | --- |
+| [docs/](docs/) | Report, presentation, reproduction instructions and repository maintenance guide. |
+| [scripts/](scripts/) | Training, evaluation, analysis, plotting and verification commands; the fixed experiment configuration. |
+| [artifacts/results/](artifacts/results/) | Six runs with 21 checkpoints each, development and final episode CSVs, metadata and timing. |
+| [artifacts/analysis/](artifacts/analysis/) | Published tables, learning curves, paired outcomes and failure diagnostics. |
+| [artifacts/demo/](artifacts/demo/) | Two 40-second videos and the corresponding trajectory records. |
+| [artifacts/source/](artifacts/source/) | Git bundle preserving the original training revision. |
+| [environment.yml](environment.yml), [requirements.txt](requirements.txt) | Recorded Windows x64 / Python 3.10.10 environment. |
+
+Recomputed outputs belong in `reproduced/`, which Git ignores. The archived experiment files remain separate from new runs. The public checkpoints retain the original policy and optimizer bytes; see the provenance section above for the serialized metadata adaptation.
+
+[中文仓库使用与维护说明](docs/repository-guide.zh-CN.md) · [Maintaining the repository](docs/repository-maintenance.md)

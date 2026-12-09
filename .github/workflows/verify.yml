@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check that every tracked project file is in the manifest
+        run: python3 scripts/update_manifest.py --check
       - name: Verify the project manifest
         run: python3 scripts/verify_package.py
       - name: Recompute paired success from the original episodes
