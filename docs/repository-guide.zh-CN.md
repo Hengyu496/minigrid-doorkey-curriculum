@@ -31,7 +31,7 @@ python scripts/verify_package.py
 
 第一条从原始回合 CSV 重新计算三个训练种子的成功率和配对提升；第二条核对文件哈希。两条都只需要 Python 标准库。它们没有重新运行模型，不能替代策略回放。
 
-完整回放需使用复现说明中的 Windows x64、Python 3.10.10 环境。模型包含 cloudpickle 序列化对象，跨 Python 小版本加载可能失败。安装完成后，执行 `python scripts/check_final_policies.py`，重新核对原始 1,200 个最终测试回合，并评估补充列表的 1,200 回合。输出写入 `reproduced/`。
+完整回放需使用复现说明中的 Windows x64、Python 3.10.10 环境。模型包含 cloudpickle 序列化对象，跨 Python 小版本加载可能失败。安装完成后，在同一 PowerShell 会话沿用[英文安装指南](reproduction.md#environment)设置的解释器，执行 `& $py scripts/check_final_policies.py`，重新核对原始 1,200 个最终测试回合，并评估补充列表的 1,200 回合。输出写入 `reproduced/`。
 
 ## 怎样理解结果
 
@@ -55,6 +55,6 @@ python scripts/verify_package.py
 python scripts/verify_results.py
 ```
 
-新文件必须先暂存，工具才会将其纳入清单。更新哈希不等于验证实验正确；实验代码如有变化，应做对应的运行核验。[完整维护流程](repository-maintenance.md)
+`update_manifest.py` 根据 Git 暂存区中的文件内容生成清单。暂存生成的清单后，`--check` 会核对暂存的清单与暂存区中的文件。`verify_package.py` 读取工作目录里的清单和文件。如果清单中的文件还有未暂存的修改，文件哈希可能不符。实验代码如有变化，还应运行对应的实验核验。[完整维护流程](repository-maintenance.md)
 
 复现输出、额外训练和临时文件放在 `reproduced/`，不要覆盖 `artifacts/` 中已报告的证据。不要把 Python 虚拟环境或个人凭据提交到仓库。

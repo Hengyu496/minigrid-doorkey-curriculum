@@ -21,9 +21,9 @@ git commit -m "Describe the final change"
 git push -u origin HEAD
 ```
 
-Replace the example staging paths with the files you actually changed. New files must be staged before regenerating the manifest. Stage intentional deletions with `git add -u` or an explicit path first. The update command hashes the current working files listed by Git; stage any final edits before committing so the committed bytes match the manifest. The manifest itself is excluded from its own entries.
+Replace the example staging paths with the files you actually changed. Stage new files, edits and intentional deletions before generating the manifest. `update_manifest.py` hashes the file contents in the Git index and writes the new manifest to the working directory. Stage that manifest before running `--check`. The manifest itself is excluded from its own entries.
 
-`update_manifest.py --check` detects missing entries as well as changed bytes. `verify_package.py` checks the distributed files without requiring Git. `verify_results.py` recomputes the reported paired gains from the original final-test CSVs. GitHub Actions runs all three checks on pushes and pull requests.
+`update_manifest.py --check` compares the staged manifest with the file paths and contents in the index. `verify_package.py` reads the manifest and files from the working directory without requiring Git. It reports a mismatch if a listed file has further unstaged edits that change its hash. `verify_results.py` recomputes the reported paired gains from the original final-test CSVs. GitHub Actions runs all three checks on pushes and pull requests.
 
 Regenerate checksums only after reviewing why files changed. A new checksum identifies a file's bytes; it does not establish that an experimental change is correct. Changes to training, evaluation or analysis logic need the corresponding experiment verification described in the reproduction guide.
 

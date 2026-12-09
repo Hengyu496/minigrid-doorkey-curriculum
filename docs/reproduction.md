@@ -33,14 +33,14 @@ $py = '.\.venv\Scripts\python.exe'
 
 ## Verification, tables and frozen-policy replay
 
-The first two commands use only the Python standard library. The results check reads the original episode CSVs, recomputes success rates within each training seed and compares the paired differences with the published tables. The package check verifies the repository files against their recorded SHA-256 digests. [Repository manifest](../artifacts/SHA256SUMS.txt)
+The first two commands use only the Python standard library. The results check reads the original episode CSVs, recomputes success rates within each training seed and compares the paired differences with the published tables. The package check reads the manifest and files from the working directory, so further unstaged edits to a listed file can produce a hash mismatch. [Repository manifest](../artifacts/SHA256SUMS.txt)
 
 ```powershell
 & $py scripts/verify_results.py
 & $py scripts/verify_package.py
 ```
 
-For a Git checkout, `& $py scripts/update_manifest.py --check` additionally checks that every tracked project file is included in the manifest. Documentation and script changes require regenerating it after review. [Repository maintenance](repository-maintenance.md)
+In a Git checkout, `update_manifest.py` generates the manifest from the Git index. After staging the manifest, run `& $py scripts/update_manifest.py --check` to compare it with the staged file contents. [Repository maintenance](repository-maintenance.md)
 
 The next commands use the experiment environment. They rebuild the paper’s main tables and learning curves, compare initialization and optimizer state across checkpoints, and verify all 1,200 original final-test episodes. The replay also scores 1,200 supplemental episodes with the same frozen checkpoints.
 

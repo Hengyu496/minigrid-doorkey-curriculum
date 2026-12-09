@@ -10,6 +10,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test staged manifest generation and verification
+        run: python3 -m unittest discover -s tests -p test_update_manifest.py
       - name: Check that every tracked project file is in the manifest
         run: python3 scripts/update_manifest.py --check
       - name: Verify the project manifest
