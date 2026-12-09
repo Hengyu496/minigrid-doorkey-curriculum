@@ -40,6 +40,8 @@ The first two commands use only the Python standard library. The results check r
 & $py scripts/verify_package.py
 ```
 
+For a Git checkout, `& $py scripts/update_manifest.py --check` additionally checks that every tracked project file is included in the manifest. Documentation and script changes require regenerating it after review. [Repository maintenance](repository-maintenance.md)
+
 The next commands use the experiment environment. They rebuild the paper’s main tables and learning curves, compare initialization and optimizer state across checkpoints, and verify all 1,200 original final-test episodes. The replay also scores 1,200 supplemental episodes with the same frozen checkpoints.
 
 ```powershell
