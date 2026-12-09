@@ -2,9 +2,18 @@
 
 Hengyu ZUO · Shengyi CHUNG · Junliang HUANG
 
-[Research report (PDF)](docs/report.pdf) · [Editable report (Word)](docs/report.docx) · [Presentation (PowerPoint)](docs/slides.pptx) · [Matched-policy replay (40-second video)](artifacts/demo/Matched_DoorKey_8x8.mp4)
-
 DoorKey rewards an agent only when it reaches the goal beyond a locked door. This experiment tested whether a smaller first room helps PPO learn to find the key, open the door and reach the goal. Under the same one-million-step budget, the baseline trained entirely on 6×6. The curriculum spent its first 200,000 steps on 5×5 and the remaining 800,000 on 6×6.
+
+## Demonstration videos
+
+| Download | What to watch for |
+| --- | --- |
+| [Four DoorKey runs · MP4, 40 s](https://raw.githubusercontent.com/Hengyu496/minigrid-doorkey-curriculum/main/videos/DoorKey_demo.mp4) | Two agents reach the goal on 6×6. Two time out on 8×8. The overlays show the key, door and goal events. |
+| [Paired 8×8 replay · MP4, 40 s](https://raw.githubusercontent.com/Hengyu496/minigrid-doorkey-curriculum/main/videos/Matched_DoorKey_8x8.mp4) | The same two policies start in the same room. The baseline succeeds on layout 300000 and the curriculum succeeds on layout 300007. |
+
+[![Animated preview of the two policies on both 8×8 layouts](videos/matched-preview.gif)](https://raw.githubusercontent.com/Hengyu496/minigrid-doorkey-curriculum/main/videos/Matched_DoorKey_8x8.mp4)
+
+The full-resolution recordings are in [videos/](videos/). The [case records and step traces](artifacts/demo/) identify the policies and episode seeds.
 
 ## Results
 
@@ -28,6 +37,25 @@ python scripts/verify_results.py
 python scripts/verify_package.py
 ```
 
-The recorded environment used Windows x64, Python 3.10.10 and CPU PyTorch 2.4.1. The reproduction guide covers installation, frozen-policy evaluation, figure and video generation, a 4,000-step smoke test, and training all six policies. [Environment setup](docs/reproduction.md#environment) · [Reproduction guide](docs/reproduction.md) · [Training and test records](artifacts/results/) · [Experiment configuration](scripts/config.json)
+## Reproduce the experiment
+
+Run these PowerShell commands from the repository root. The first block installs the Windows x64 environment, replays the archived final policies on both test lists and redraws the learning curves.
+
+```powershell
+conda env create -f environment.yml
+conda activate minigrid-doorkey
+python scripts/check_final_policies.py
+python scripts/plot_report_curves.py
+```
+
+To train a new pair of one-million-step policies for seed 0, use a fresh output directory.
+
+```powershell
+python scripts/train_minigrid.py train --method baseline --seed 0 --results reproduced/training
+python scripts/train_minigrid.py train --method curriculum --seed 0 --results reproduced/training
+```
+
+The [full reproduction guide](docs/reproduction.md) includes the commands for all three seeds, rebuilding tables and videos, and the team contribution and AI-use statements. [Run configuration](scripts/config.json) · [Raw training and test records](artifacts/results/) · [Summary table](artifacts/analysis/summary.csv)
+
 
 [Public checkpoint provenance](docs/reproduction.md#public-checkpoint-provenance)

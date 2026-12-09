@@ -7,7 +7,7 @@ git clone --depth 1 https://github.com/Hengyu496/minigrid-doorkey-curriculum.git
 Set-Location minigrid-doorkey
 ```
 
-The report cites paths from the original submission archive. Its `config.json` is [scripts/config.json](../scripts/config.json) here. Its `results/`, `analysis/` (including `diagnostics/`) and `demo/` correspond to the same directories under [artifacts/](../artifacts/). The [Git bundle](../artifacts/source/minigrid-training.bundle) retains the training revision.
+The course report cites paths relative to `MiniGrid/` in the original submission ZIP. In this repository, `config.json` is under `scripts/`, episode records are under `artifacts/results/`, and tables and diagnostics are under `artifacts/analysis/`. Trajectory records and still images are under `artifacts/demo/`, and the two finished videos are under `videos/`. The Git bundle preserves the original training revision. [Configuration](../scripts/config.json) · [Training source bundle](../artifacts/source/minigrid-training.bundle)
 
 ## Environment
 
@@ -33,7 +33,7 @@ $py = '.\.venv\Scripts\python.exe'
 
 ## Verification, tables and frozen-policy replay
 
-The first two commands use only the Python standard library. The results check reads the original episode CSVs, recomputes success rates within each training seed and compares the paired differences with the published tables. The course ZIP’s manifest covered its `MiniGrid/` experiment files. The current [repository manifest](../artifacts/SHA256SUMS.txt) covers all tracked project files, including the report, slides and scripts, and excludes the manifest itself.
+The first two commands use only the Python standard library. The results check reads the original episode CSVs, recomputes success rates within each training seed and compares the paired differences with the published tables. The package check verifies the repository files against their recorded SHA-256 digests. [Repository manifest](../artifacts/SHA256SUMS.txt)
 
 ```powershell
 & $py scripts/verify_results.py
@@ -62,7 +62,9 @@ Run this block after the frozen-policy replay. It rebuilds the matched-episode c
 & $py scripts/plot_matched_paths.py --traces reproduced/demo/matched
 ```
 
-The stage counts and cycle checks appear in `reproduced/analysis/diagnostics/`, the videos and traces in `reproduced/demo/`, and the figure in `reproduced/analysis/matched_paths.png`. The original four-case video includes two successes and two timeouts. The matched replay runs both policies from each of two 8×8 starting states. Each policy solves one of the two. [Stage definitions](../artifacts/analysis/diagnostics/README.md) · [Four-case video](../artifacts/demo/DoorKey_demo.mp4) · [Matched trajectory data](../artifacts/demo/matched/)
+The stage counts and cycle checks appear in `reproduced/analysis/diagnostics/`, the videos and traces in `reproduced/demo/`, and the figure in `reproduced/analysis/matched_paths.png`. [Stage definitions](../artifacts/analysis/diagnostics/README.md) · [Matched trajectory data](../artifacts/demo/matched/)
+
+Both archived videos run for 40 seconds. The four-case demonstration shows two successes and two timeouts. The matched demonstration follows both policies from the same two 8×8 starting states. Each policy solves one of them. [Four-case video](../videos/DoorKey_demo.mp4) · [Matched 8×8 video](../videos/Matched_DoorKey_8x8.mp4)
 
 ## Training from scratch
 
@@ -102,10 +104,22 @@ git -C reproduced/training-source rev-parse HEAD
 - **Evaluation.** Seeds 0, 1 and 2 define the three paired training runs. Each checkpoint uses the same 30 development episode seeds (100000–100029). Six final policies act deterministically on test seeds 200000–200099 on 6×6 and 300000–300099 on 8×8. Supplemental lists start at 400000 and 500000. Different episode seeds can generate the same initial state. Adjacent training seeds also share some initial worker seed values because of vector-environment rank offsets. [Raw records](../artifacts/results/) · [Episode matching](../artifacts/analysis/diagnostics/README.md#episode-matching)
 - **Metrics.** Reaching the goal earns `1 − 0.9 × steps / episode limit`. Other steps yield zero. Success is the fraction of episodes reaching the goal. Median length uses each policy’s own successes. Development AUC is trapezoidal success integrated across one million training steps and divided by that budget. Time to 80% is the first recorded checkpoint reaching the threshold. The paired effect is curriculum minus baseline for each training seed, summarized by its mean and sample standard deviation. [Paired results](../artifacts/analysis/paired_deltas.csv)
 
+## Team contributions and verification
+
+| Team member | Contribution |
+| --- | --- |
+| Hengyu ZUO | Presented the DoorKey task, PPO baseline and development curves. Led technical verification by rebuilding tables, replaying frozen policies and checking trajectories. |
+| Shengyi CHUNG | Presented the 5×5 warm-up and the experimental controls at the 200,000-step switch. Explained the development and final-test protocols. |
+| Junliang HUANG | Explained the paired 6×6 and 8×8 results and the observed failure modes. Demonstrated two matched 8×8 episodes and discussed the limits of transfer. |
+
+Hengyu ZUO reran all six saved policies on the 1,200 original test episodes and checked success, return, episode length and stage reached against the archived records. He then evaluated the same policies on 1,200 supplemental episodes. To verify the original 8×8 result, he matched the two policies by training seed and episode ID. Of 300 pairs, only the curriculum succeeded in 66 and only the baseline in 32. The difference of 34 successes reproduces the 11.3-percentage-point gain. [Frozen-policy replay](../artifacts/analysis/frozen_policy_replay.csv) · [Paired outcomes](../artifacts/analysis/diagnostics/paired_outcomes.csv)
+
 ## Sources and AI assistance
 
-The project adapts Farama’s DoorKey environment and training tutorial, using Stable-Baselines3 PPO. OpenAI Codex assisted with scripts and debugging, training and evaluation commands, analysis, figures, and report and slide drafts. The archived episode logs, model replays and diagnostic checks support the reported outcomes. [DoorKey environment](https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/) · [Farama training tutorial](https://minigrid.farama.org/content/training/) · [SB3 PPO 2.6.0](https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html) · [PPO paper](https://arxiv.org/abs/1707.06347)
+The team used OpenAI Codex to adapt Farama’s PPO tutorial to DoorKey and to write and debug the experiment scripts. This included checks of each seed pair’s initial policy weights and Adam’s update count across the curriculum switch. Codex launched local training and evaluation commands, helped compare per-seed and matched-episode results, produced learning curves and trajectory plots, and assisted with drafting and editing the report and slides. All three members reviewed and agreed on the division of work and the AI use described here.
+
+The environment and implementation follow Farama’s DoorKey documentation, its training tutorial and Stable-Baselines3 PPO. [DoorKey environment](https://minigrid.farama.org/environments/minigrid/DoorKeyEnv/) · [Farama training tutorial](https://minigrid.farama.org/content/training/) · [SB3 PPO 2.6.0](https://stable-baselines3.readthedocs.io/en/v2.6.0/modules/ppo.html) · [PPO paper](https://arxiv.org/abs/1707.06347)
 
 ## Public checkpoint provenance
 
-The public report and slides identify the authors by name. The released checkpoints use a generic source path in serialized Python debugging metadata. Their policy weights and optimizer files are byte-identical to the training artifacts. The experiment manifest and frozen-policy fingerprints identify the files distributed in this repository.
+The released checkpoints use a generic source path in serialized Python debugging metadata. Their policy weights and optimizer files are byte-identical to the training artifacts. The repository manifest and frozen-policy fingerprints identify the files distributed here.
